@@ -205,7 +205,7 @@ def get_all_models():
     查询所有model表（用户上传文件信息表）记录
     """
     try:
-        from app.models import UploadModel
+        from wxcloudrun.model import UploadModel
         models = UploadModel.query.all()
         result = []
         for m in models:
@@ -230,7 +230,7 @@ def add_model():
     新增一条model表记录
     """
     try:
-        from app.models import UploadModel, db
+        from wxcloudrun.model import UploadModel
         data = request.json
         #user_id = data.get('user_id')
         file_name = data.get('file_name')
@@ -279,7 +279,7 @@ def delete_model(model_id):
     参数：model_id - 要删除的记录ID
     """
     try:
-        from app.models import UploadModel, db
+        from wxcloudrun.model import UploadModel
         model = UploadModel.query.get(model_id)
         if not model:
             return jsonify({'success': False, 'message': f'记录ID {model_id} 不存在'}), 404
@@ -859,7 +859,7 @@ def get_all_project_names():
     查询所有15projects表的project_name字段
     """
     try:
-        from app.models import Projects15
+        from wxcloudrun.model import Projects15
         projects = Projects15.query.with_entities(Projects15.project_name).all()
         names = [p.project_name for p in projects]
         return jsonify({'success': True, 'data': names}), 200
@@ -885,7 +885,7 @@ def get_project_detail_by_id(project_id):
     路径参数：project_id - 项目ID
     """
     try:
-        from app.models import Projects15
+        from wxcloudrun.model import Projects15
         # 直接使用路径参数中的project_id查询
         project = Projects15.query.get(project_id)
         if not project:
@@ -924,7 +924,7 @@ def add_15project():
     新增一条15projects表记录
     """
     try:
-        from app.models import Projects15, db
+        from wxcloudrun.model import Projects15
         data = request.json
         # 只校验部分必填字段，具体可根据实际表结构调整
         required_fields = ['serial_number', 'city', 'county', 'universities', 'project_name', 'implementing_institutions', 'is_key_project', 'project_type', 'start_date', 'end_date']
@@ -964,7 +964,7 @@ def update_15project(project_id):
     前端传递要修改的字段及新值
     """
     try:
-        from app.models import Projects15, db
+        from wxcloudrun.model import Projects15
 
         data = request.json
         field_name = data.get('field_name')  # 要修改的字段名
@@ -1047,7 +1047,7 @@ def delete_15project(project_id):
     参数：project_id - 要删除的记录ID
     """
     try:
-        from app.models import Projects15, db
+        from wxcloudrun.model import Projects15
         project = Projects15.query.get(project_id)
         if not project:
             return jsonify({'success': False, 'message': f'记录ID {project_id} 不存在'}), 404
@@ -1070,7 +1070,7 @@ def search_project_by_name():
     返回：项目ID和基本信息
     """
     try:
-        from app.models import Projects15
+        from wxcloudrun.model import Projects15
 
         project_name = request.args.get('project_name')
         if not project_name:
@@ -1120,7 +1120,7 @@ def get_progress_times():
     参数：project_name - 项目名称
     """
     try:
-        from app.models import ProgressModel
+        from wxcloudrun.model import ProgressModel
         project_name = request.args.get('project_name')
 
         if not project_name:
@@ -1162,7 +1162,7 @@ def get_progress_detail():
     参数：practice_time - 实践时间（格式：YYYY-MM-DD HH:MM:SS）
     """
     try:
-        from app.models import ProgressModel
+        from wxcloudrun.model import ProgressModel
         from datetime import datetime
 
         project_name = request.args.get('project_name')
@@ -1228,7 +1228,7 @@ def delete_progress_record():
     参数：practice_time - 实践时间（格式：YYYY-MM-DD HH:MM:SS）
     """
     try:
-        from app.models import ProgressModel
+        from wxcloudrun.model import ProgressModel
         from datetime import datetime
         
         data = request.get_json() if request.is_json else request.form
@@ -1297,7 +1297,7 @@ def update_progress_record():
     可选参数：practice_location, practice_members, practice_image_url, news
     """
     try:
-        from app.models import ProgressModel
+        from wxcloudrun.model import ProgressModel
         from datetime import datetime
         
         data = request.get_json()
@@ -1377,7 +1377,7 @@ def add_progress_record():
     可选参数：practice_image_url
     """
     try:
-        from app.models import ProgressModel, Projects15
+        from wxcloudrun.model import ProgressModel, Projects15
         from datetime import datetime
         
         data = request.get_json() if request.is_json else request.form
@@ -1476,7 +1476,7 @@ def query_news_by_model_name():
     参数：model_name - 案例名称
     """
     try:
-        from app.models import newsModel
+        from wxcloudrun.model import newsModel
         
         model_name = request.args.get('model_name')
         
@@ -1521,7 +1521,7 @@ def delete_news_by_model_name():
     参数：model_name - 案例名称
     """
     try:
-        from app.models import newsModel
+        from wxcloudrun.model import newsModel
         
         data = request.get_json() if request.is_json else request.form
         
@@ -1582,7 +1582,7 @@ def add_news_record():
     参数：model_name, news_url, news_title
     """
     try:
-        from app.models import newsModel
+        from wxcloudrun.model import newsModel
         
         data = request.get_json() if request.is_json else request.form
         
@@ -1638,7 +1638,7 @@ def query_video_by_model_name():
     参数：model_name - 案例名称
     """
     try:
-        from app.models import videoModel
+        from wxcloudrun.model import videoModel
         
         model_name = request.args.get('model_name')
         
@@ -1682,7 +1682,7 @@ def delete_video_by_model_name():
     参数：model_name - 案例名称
     """
     try:
-        from app.models import videoModel
+        from wxcloudrun.model import videoModel
         
         data = request.get_json() if request.is_json else request.form
         
@@ -1742,7 +1742,7 @@ def add_video_record():
     参数：model_name, video_url
     """
     try:
-        from app.models import videoModel
+        from wxcloudrun.model import videoModel
         
         data = request.get_json() if request.is_json else request.form
         
